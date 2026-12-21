@@ -481,33 +481,4 @@
     function exportBackup() {
       const data = JSON.stringify(clients, null, 2);
       const blob = new Blob([data], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `gajas-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-    }
-
-    function importBackup(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const imported = JSON.parse(e.target.result);
-          if (Array.isArray(imported)) {
-            clients = imported;
-            save();
-            alert('Backup ripristinato con successo!');
-          }
-        } catch {
-          alert('File di backup non valido.');
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    render();
-  </script>
-</body>
-</html>
+      co
