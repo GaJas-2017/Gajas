@@ -7,10 +7,23 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Poppins', sans-serif; background-color: #fdf6ec; color: #2d1b14; }
-    .pizza-stamp { transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
-    .pizza-stamp.active { transform: scale(1.06); filter: drop-shadow(0 4px 6px rgba(196, 48, 43, 0.25)); }
-    .pizza-stamp.inactive { opacity: 0.28; filter: grayscale(100%); }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fdf6ec;
+      color: #2d1b14;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .pizza-stamp {
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .pizza-stamp.active {
+      transform: scale(1.06);
+      filter: drop-shadow(0 4px 6px rgba(196, 48, 43, 0.25));
+    }
+    .pizza-stamp.inactive {
+      opacity: 0.28;
+      filter: grayscale(100%);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -25,7 +38,7 @@
           <p class="text-xs text-amber-200 font-medium">10 Punti = 1 Pizza in Regalo</p>
         </div>
       </div>
-      <button onclick="openAddModal()" class="bg-amber-400 hover:bg-amber-300 text-[#2d1b14] font-bold text-sm px-3.5 py-2 rounded-xl shadow active:scale-95 transition">
+      <button type="button" onclick="openAddModal()" class="bg-amber-400 hover:bg-amber-300 text-[#2d1b14] font-bold text-sm px-3.5 py-2 rounded-xl shadow active:scale-95 transition">
         + Nuovo
       </button>
     </div>
@@ -61,7 +74,7 @@
       </div>
       <label class="relative inline-flex items-center cursor-pointer">
         <input type="checkbox" id="auto-wa-toggle" onchange="toggleAutoWA()" class="sr-only peer">
-        <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#25D366]"></div>
+        <div class="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#25D366]"></div>
       </label>
     </div>
 
@@ -69,7 +82,7 @@
     <div class="flex gap-2">
       <input id="search-input" type="text" placeholder="Cerca cliente o telefono..." oninput="render()"
         class="flex-1 bg-white border border-amber-200 rounded-xl px-4 py-2.5 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-[#b92b27]" />
-      <button id="filter-reward-btn" onclick="toggleRewardFilter()"
+      <button type="button" id="filter-reward-btn" onclick="toggleRewardFilter()"
         class="bg-white border border-amber-200 text-gray-700 px-3 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition">
         🎁 Pronti
       </button>
@@ -82,7 +95,7 @@
 
   <!-- Footer Backup -->
   <footer class="max-w-md w-full mx-auto px-4 pb-6 pt-2 flex gap-2 justify-center">
-    <button onclick="exportBackup()" class="flex-1 bg-white border border-amber-200 hover:bg-amber-50 text-xs font-semibold text-gray-700 py-2.5 px-3 rounded-xl shadow-sm">
+    <button type="button" onclick="exportBackup()" class="flex-1 bg-white border border-amber-200 hover:bg-amber-50 text-xs font-semibold text-gray-700 py-2.5 px-3 rounded-xl shadow-sm">
       💾 Esporta Backup
     </button>
     <label class="flex-1 bg-white border border-amber-200 hover:bg-amber-50 text-xs font-semibold text-gray-700 py-2.5 px-3 rounded-xl shadow-sm text-center cursor-pointer">
@@ -96,7 +109,7 @@
     <div class="bg-white rounded-3xl w-full max-w-sm p-6 shadow-2xl space-y-4">
       <div class="flex justify-between items-center">
         <h2 class="text-lg font-extrabold text-[#b92b27]">Nuova Carta Fedeltà</h2>
-        <button onclick="closeAddModal()" class="text-gray-400 hover:text-gray-700 text-xl font-bold">&times;</button>
+        <button type="button" onclick="closeAddModal()" class="text-gray-400 hover:text-gray-700 text-2xl font-bold leading-none">&times;</button>
       </div>
       <div class="space-y-3">
         <div>
@@ -110,7 +123,7 @@
             class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-[#b92b27] focus:outline-none" />
         </div>
       </div>
-      <button onclick="addClient()" class="w-full bg-[#b92b27] hover:bg-red-800 text-white font-bold py-3 rounded-xl shadow-md active:scale-95 transition">
+      <button type="button" onclick="addClient()" class="w-full bg-[#b92b27] hover:bg-red-800 text-white font-bold py-3 rounded-xl shadow-md active:scale-95 transition">
         Crea Carta
       </button>
     </div>
@@ -121,7 +134,7 @@
     <div class="bg-[#fdf6ec] rounded-3xl w-full max-w-sm overflow-hidden shadow-2xl border-2 border-amber-300">
       <!-- Card Header -->
       <div class="bg-[#b92b27] text-white p-5 relative">
-        <button onclick="closeCardModal()" class="absolute top-4 right-4 bg-white/20 hover:bg-white/30 w-8 h-8 rounded-full flex items-center justify-center font-bold">✕</button>
+        <button type="button" onclick="closeCardModal()" class="absolute top-4 right-4 bg-white/20 hover:bg-white/30 w-8 h-8 rounded-full flex items-center justify-center font-bold">✕</button>
         <p class="text-[11px] uppercase tracking-widest text-amber-200 font-bold">Carta Fedeltà Digitale</p>
         <h2 id="modal-name" class="text-2xl font-extrabold mt-0.5 pr-8">Nome Cliente</h2>
         <p id="modal-id" class="text-xs text-red-100 mt-0.5 font-mono">#GAJAS-0000</p>
@@ -141,19 +154,19 @@
 
         <!-- Azioni Principali -->
         <div class="space-y-2 pt-1">
-          <button id="btn-redeem" onclick="redeemReward()" class="hidden w-full bg-green-600 hover:bg-green-700 text-white font-extrabold py-3 rounded-xl shadow-md active:scale-95 transition">
+          <button type="button" id="btn-redeem" onclick="redeemReward()" class="hidden w-full bg-green-600 hover:bg-green-700 text-white font-extrabold py-3 rounded-xl shadow-md active:scale-95 transition">
             🎁 Riscatta Pizza in Regalo
           </button>
 
-          <button onclick="shareCardImage()" id="btn-share-img" class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold py-3 rounded-xl shadow-md flex items-center justify-center gap-2 active:scale-95 transition">
+          <button type="button" onclick="shareCardImage()" id="btn-share-img" class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold py-3 rounded-xl shadow-md flex items-center justify-center gap-2 active:scale-95 transition">
             <span>📸</span> Condividi Tessera (Foto + Testo)
           </button>
 
-          <button onclick="sendWhatsAppText()" class="w-full bg-white border border-green-600 text-green-700 hover:bg-green-50 font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 transition">
+          <button type="button" onclick="sendWhatsAppText()" class="w-full bg-white border border-green-600 text-green-700 hover:bg-green-50 font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 transition">
             💬 Apri subito chat (Solo Testo)
           </button>
 
-          <button onclick="deleteCurrentClient()" class="w-full text-red-500 hover:text-red-700 text-xs font-semibold pt-2">
+          <button type="button" onclick="deleteCurrentClient()" class="w-full text-red-500 hover:text-red-700 text-xs font-semibold pt-2">
             Elimina cliente
           </button>
         </div>
@@ -167,20 +180,56 @@
   <script>
     const STORAGE_KEY = 'gajas_loyalty_clients_v1';
     const AUTO_WA_KEY = 'gajas_auto_wa_v1';
-    let clients = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [
-      { id: 'GAJAS-0101', name: 'Marco Rossi', phone: '3331234567', points: 4, rewards: 0 },
-      { id: 'GAJAS-0102', name: 'Giulia Bianchi', phone: '3409876543', points: 10, rewards: 1 },
-      { id: 'GAJAS-0103', name: 'Luca Verdi', phone: '3285554433', points: 7, rewards: 0 }
-    ];
-    let autoWA = JSON.parse(localStorage.getItem(AUTO_WA_KEY));
-    if (autoWA === null) autoWA = true; // attivo di default
-    document.getElementById('auto-wa-toggle').checked = autoWA;
 
+    let clients = [];
+    let autoWA = true;
     let filterOnlyReward = false;
     let currentClientId = null;
 
+    function loadData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            clients = parsed;
+          }
+        }
+      } catch (e) {
+        clients = [];
+      }
+
+      if (clients.length === 0) {
+        clients = [
+          { id: 'GAJAS-0101', name: 'Marco Rossi', phone: '3331234567', points: 4, rewards: 0 },
+          { id: 'GAJAS-0102', name: 'Giulia Bianchi', phone: '3409876543', points: 10, rewards: 1 },
+          { id: 'GAJAS-0103', name: 'Luca Verdi', phone: '3285554433', points: 7, rewards: 0 }
+        ];
+      }
+
+      try {
+        const savedWA = localStorage.getItem(AUTO_WA_KEY);
+        autoWA = savedWA === null ? true : JSON.parse(savedWA);
+      } catch (e) {
+        autoWA = true;
+      }
+
+      const toggle = document.getElementById('auto-wa-toggle');
+      if (toggle) toggle.checked = Boolean(autoWA);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function toggleAutoWA() {
-      autoWA = document.getElementById('auto-wa-toggle').checked;
+      const toggle = document.getElementById('auto-wa-toggle');
+      autoWA = toggle ? toggle.checked : false;
       localStorage.setItem(AUTO_WA_KEY, JSON.stringify(autoWA));
     }
 
@@ -203,17 +252,19 @@
     }
 
     function render() {
-      const search = document.getElementById('search-input').value.toLowerCase();
+      const searchEl = document.getElementById('search-input');
+      const search = searchEl ? searchEl.value.toLowerCase().trim() : '';
       const list = document.getElementById('client-list');
 
       document.getElementById('stat-clients').textContent = clients.length;
-      document.getElementById('stat-points').textContent = clients.reduce((s, c) => s + c.points, 0);
-      document.getElementById('stat-rewards').textContent = clients.reduce((s, c) => s + (c.rewards || 0), 0);
+      document.getElementById('stat-points').textContent = clients.reduce((s, c) => s + (Number(c.points) || 0), 0);
+      document.getElementById('stat-rewards').textContent = clients.reduce((s, c) => s + (Number(c.rewards) || 0), 0);
 
       const filtered = clients.filter(c => {
-        const matchSearch = c.name.toLowerCase().includes(search) || (c.phone && c.phone.includes(search));
-        const matchReward = filterOnlyReward ? c.points >= 10 : true;
-        return matchSearch && matchReward;
+        const nameMatch = (c.name || '').toLowerCase().includes(search);
+        const phoneMatch = (c.phone || '').toLowerCase().includes(search);
+        const matchReward = filterOnlyReward ? (Number(c.points) || 0) >= 10 : true;
+        return (nameMatch || phoneMatch) && matchReward;
       });
 
       if (filtered.length === 0) {
@@ -222,23 +273,28 @@
       }
 
       list.innerHTML = filtered.map(c => {
-        const ready = c.points >= 10;
+        const pts = Number(c.points) || 0;
+        const ready = pts >= 10;
+        const safeId = escapeHtml(c.id);
+        const safeName = escapeHtml(c.name);
+        const safePhone = escapeHtml(c.phone || 'Nessun numero');
+
         return `
         <div class="bg-white rounded-2xl p-4 shadow-sm border ${ready ? 'border-green-400 ring-2 ring-green-100' : 'border-amber-100'} flex items-center justify-between gap-3">
-          <div onclick="openCardModal('${c.id}')" class="flex-1 cursor-pointer">
-            <div class="flex items-center gap-2">
-              <h3 class="font-bold text-gray-800">${c.name}</h3>
+          <div onclick="openCardModal('${safeId}')" class="flex-1 cursor-pointer min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="font-bold text-gray-800 truncate">${safeName}</h3>
               ${ready ? '<span class="bg-green-100 text-green-800 text-[10px] font-extrabold px-2 py-0.5 rounded-full">OMAGGIO!</span>' : ''}
             </div>
-            <p class="text-xs text-gray-500">${c.phone || 'Nessun numero'}</p>
+            <p class="text-xs text-gray-500 truncate">${safePhone}</p>
             <div class="w-full bg-amber-100 h-2 rounded-full mt-2 overflow-hidden">
-              <div class="${ready ? 'bg-green-500' : 'bg-[#b92b27]'} h-full transition-all duration-300" style="width:${Math.min(100, c.points * 10)}%"></div>
+              <div class="${ready ? 'bg-green-500' : 'bg-[#b92b27]'} h-full transition-all duration-300" style="width:${Math.min(100, pts * 10)}%"></div>
             </div>
-            <p class="text-[11px] font-bold mt-1 ${ready ? 'text-green-700' : 'text-[#b92b27]'}">${c.points} / 10 Punti Pizza</p>
+            <p class="text-[11px] font-bold mt-1 ${ready ? 'text-green-700' : 'text-[#b92b27]'}">${pts} / 10 Punti Pizza</p>
           </div>
-          <div class="flex items-center gap-1.5">
-            <button onclick="changePoints('${c.id}', -1)" class="w-9 h-9 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-extrabold text-lg active:scale-90 transition">−</button>
-            <button onclick="changePoints('${c.id}', 1)" class="px-3 h-9 rounded-xl bg-[#b92b27] hover:bg-red-800 text-white font-bold text-xs shadow active:scale-90 transition">+1 🍕</button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="changePoints('${safeId}', -1)" class="w-9 h-9 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-extrabold text-lg active:scale-90 transition">−</button>
+            <button type="button" onclick="changePoints('${safeId}', 1)" class="px-3 h-9 rounded-xl bg-[#b92b27] hover:bg-red-800 text-white font-bold text-xs shadow active:scale-90 transition">+1 🍕</button>
           </div>
         </div>`;
       }).join('');
@@ -255,13 +311,12 @@
     function changePoints(id, delta) {
       const c = clients.find(x => x.id === id);
       if (!c) return;
-      const oldPoints = c.points;
-      c.points = Math.max(0, Math.min(10, c.points + delta));
+      const oldPoints = Number(c.points) || 0;
+      c.points = Math.max(0, Math.min(10, oldPoints + delta));
       save();
       if (currentClientId === id) updateCardModal(c);
 
-      // Se abbiamo aggiunto un punto e l'interruttore Auto WhatsApp è attivo
-      if (delta > 0 && c.points > oldPoints && autoWA && c.phone) {
+      if (delta > 0 && c.points > oldPoints && autoWA && (c.phone || '').replace(/\D/g, '')) {
         openWhatsAppForClient(c);
       }
     }
@@ -269,19 +324,25 @@
     function openAddModal() {
       document.getElementById('new-name').value = '';
       document.getElementById('new-phone').value = '';
-      document.getElementById('add-modal').classList.remove('hidden');
-      document.getElementById('add-modal').classList.add('flex');
+      const modal = document.getElementById('add-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('new-name').focus(), 100);
     }
 
     function closeAddModal() {
-      document.getElementById('add-modal').classList.add('hidden');
-      document.getElementById('add-modal').classList.remove('flex');
+      const modal = document.getElementById('add-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
     function addClient() {
       const name = document.getElementById('new-name').value.trim();
       const phone = document.getElementById('new-phone').value.trim();
-      if (!name) return alert('Inserisci almeno il nome del cliente!');
+      if (!name) {
+        alert('Inserisci almeno il nome del cliente!');
+        return;
+      }
       clients.unshift({ id: generateId(), name, phone, points: 0, rewards: 0 });
       save();
       closeAddModal();
@@ -292,25 +353,27 @@
       const c = clients.find(x => x.id === id);
       if (!c) return;
       updateCardModal(c);
-      document.getElementById('card-modal').classList.remove('hidden');
-      document.getElementById('card-modal').classList.add('flex');
+      const modal = document.getElementById('card-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
     }
 
     function updateCardModal(c) {
+      const pts = Number(c.points) || 0;
       document.getElementById('modal-name').textContent = c.name;
       document.getElementById('modal-id').textContent = `#${c.id}`;
-      document.getElementById('modal-score').textContent = `${c.points} / 10`;
+      document.getElementById('modal-score').textContent = `${pts} / 10`;
 
       const stampsEl = document.getElementById('modal-stamps');
       stampsEl.innerHTML = Array.from({ length: 10 }, (_, i) => {
-        const active = i < c.points;
+        const active = i < pts;
         return `<div class="pizza-stamp ${active ? 'active' : 'inactive'} aspect-square rounded-full bg-amber-50 border-2 ${active ? 'border-[#b92b27]' : 'border-dashed border-gray-300'} flex items-center justify-center text-2xl relative">
           ${i === 9 && !active ? '🎁' : '🍕'}
           <span class="absolute -bottom-1 -right-1 text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center ${active ? 'bg-[#b92b27] text-white' : 'bg-gray-200 text-gray-500'}">${i + 1}</span>
         </div>`;
       }).join('');
 
-      const remaining = 10 - c.points;
+      const remaining = 10 - pts;
       const statusEl = document.getElementById('modal-status');
       const redeemBtn = document.getElementById('btn-redeem');
       if (remaining <= 0) {
@@ -326,8 +389,9 @@
 
     function closeCardModal() {
       currentClientId = null;
-      document.getElementById('card-modal').classList.add('hidden');
-      document.getElementById('card-modal').classList.remove('flex');
+      const modal = document.getElementById('card-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
     function redeemReward() {
@@ -335,7 +399,7 @@
       if (!c) return;
       if (!confirm(`Confermi il riscatto della pizza omaggio per ${c.name}? I punti torneranno a 0.`)) return;
       c.points = 0;
-      c.rewards = (c.rewards || 0) + 1;
+      c.rewards = (Number(c.rewards) || 0) + 1;
       save();
       updateCardModal(c);
     }
@@ -350,31 +414,46 @@
     }
 
     function buildWhatsAppMessage(c) {
-      const rem = 10 - c.points;
+      const pts = Number(c.points) || 0;
+      const rem = 10 - pts;
       if (rem <= 0) {
         return `Ciao ${c.name}! 🍕🎉\nEcco la tua *Carta Fedeltà Pizzeria Gajas* (#${c.id}).\n\n*HAI RAGGIUNTO 10/10 PUNTI!*\nLa tua *PIZZA IN REGALO* è pronta! Mostraci questa tessera al tuo prossimo ordine. Ti aspettiamo!`;
       }
-      return `Ciao ${c.name}! 🍕\nEcco la tua *Carta Fedeltà Pizzeria Gajas* aggiornata (#${c.id}).\n\nHai *${c.points} / 10 punti pizza*.\nTe ne mancano solo *${rem}* per ottenere la tua *PIZZA IN REGALO*! Ti aspettiamo!`;
+      return `Ciao ${c.name}! 🍕\nEcco la tua *Carta Fedeltà Pizzeria Gajas* aggiornata (#${c.id}).\n\nHai *${pts} / 10 punti pizza*.\nTe ne mancano solo *${rem}* per ottenere la tua *PIZZA IN REGALO*! Ti aspettiamo!`;
     }
 
     function sendWhatsAppText() {
       const c = clients.find(x => x.id === currentClientId);
       if (!c) return;
-      if (!c.phone || !c.phone.replace(/\D/g, '')) return alert('Aggiungi un numero di telefono per aprire direttamente la chat.');
+      if (!c.phone || !c.phone.replace(/\D/g, '')) {
+        alert('Aggiungi un numero di telefono per aprire direttamente la chat.');
+        return;
+      }
       openWhatsAppForClient(c);
     }
 
-    // Disegna la tessera grafica ad alta risoluzione su Canvas
+    function roundRect(ctx, x, y, w, h, r, fill, stroke, lineWidth = 2) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lineWidth; ctx.stroke(); }
+    }
+
     function drawCardCanvas(c) {
+      const pts = Number(c.points) || 0;
       const canvas = document.getElementById('card-canvas');
       const ctx = canvas.getContext('2d');
-      const W = canvas.width, H = canvas.height;
+      const W = canvas.width;
+      const H = canvas.height;
 
-      // Sfondo crema
       ctx.fillStyle = '#fdf6ec';
       ctx.fillRect(0, 0, W, H);
 
-      // Fascia a quadretti rossi e bianchi in alto e in basso
       const sq = 45;
       for (let x = 0; x < W; x += sq) {
         ctx.fillStyle = ((x / sq) % 2 === 0) ? '#b92b27' : '#ffffff';
@@ -382,7 +461,6 @@
         ctx.fillRect(x, H - 36, sq, 36);
       }
 
-      // Titolo Pizzeria
       ctx.fillStyle = '#b92b27';
       ctx.font = '800 72px Poppins, sans-serif';
       ctx.textAlign = 'center';
@@ -392,23 +470,20 @@
       ctx.font = '700 32px Poppins, sans-serif';
       ctx.fillText('CARTA FEDELTÀ DIGITALE', W / 2, 185);
 
-      // Pillola Regola
       roundRect(ctx, 180, 215, 540, 56, 28, '#f4e4ce', null);
       ctx.fillStyle = '#78350f';
       ctx.font = '700 26px Poppins, sans-serif';
       ctx.fillText('10 Punti = 1 Pizza in Regalo! 🍕', W / 2, 253);
 
-      // Box timbri
       roundRect(ctx, 60, 305, 780, 390, 34, '#ffffff', '#b92b27', 4);
 
-      // Disegna i 10 timbri (2 righe x 5 colonne)
       const startX = 155, startY = 415, gapX = 148, gapY = 175;
       for (let i = 0; i < 10; i++) {
         const col = i % 5;
         const row = Math.floor(i / 5);
         const cx = startX + col * gapX;
         const cy = startY + row * gapY;
-        const active = i < c.points;
+        const active = i < pts;
 
         ctx.save();
         ctx.beginPath();
@@ -427,7 +502,6 @@
         ctx.fillText(i === 9 && !active ? '🎁' : '🍕', cx, cy + 20);
         ctx.globalAlpha = 1;
 
-        // Bollino numero
         ctx.beginPath();
         ctx.arc(cx + 38, cy + 38, 18, 0, Math.PI * 2);
         ctx.fillStyle = active ? '#b92b27' : '#e0e0e0';
@@ -437,12 +511,11 @@
         ctx.fillText(active ? '✓' : String(i + 1), cx + 38, cy + 45);
       }
 
-      // Banner punteggio
-      const rem = 10 - c.points;
+      const rem = 10 - pts;
       roundRect(ctx, 110, 725, 680, 76, 18, rem <= 0 ? '#16a34a' : '#b92b27', null);
       ctx.fillStyle = '#ffffff';
       ctx.font = '800 38px Poppins, sans-serif';
-      ctx.fillText(rem <= 0 ? 'HAI 10 / 10 PUNTI — OMAGGIO!' : `HAI ${c.points} / 10 PUNTI PIZZA!`, W / 2, 777);
+      ctx.fillText(rem <= 0 ? 'HAI 10 / 10 PUNTI — OMAGGIO!' : `HAI ${pts} / 10 PUNTI PIZZA!`, W / 2, 777);
 
       ctx.fillStyle = '#2d1b14';
       ctx.font = '600 26px Poppins, sans-serif';
@@ -451,7 +524,6 @@
         W / 2, 845
       );
 
-      // Box info cliente
       roundRect(ctx, 90, 880, 720, 130, 22, '#ffffff', '#e6d3b8', 3);
       ctx.textAlign = 'left';
       ctx.fillStyle = '#2d1b14';
@@ -464,19 +536,6 @@
       return canvas;
     }
 
-    function roundRect(ctx, x, y, w, h, r, fill, stroke, lineWidth = 2) {
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.arcTo(x + w, y, x + w, y + h, r);
-      ctx.arcTo(x + w, y + h, x, y + h, r);
-      ctx.arcTo(x, y + h, x, y, r);
-      ctx.arcTo(x, y, x + w, y, r);
-      ctx.closePath();
-      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lineWidth; ctx.stroke(); }
-    }
-
-    // Condivide Immagine + Testo tramite il menu nativo del telefono
     async function shareCardImage() {
       const c = clients.find(x => x.id === currentClientId);
       if (!c) return;
@@ -487,7 +546,13 @@
       const message = buildWhatsAppMessage(c);
 
       canvas.toBlob(async (blob) => {
-        const fileName = `tessera-gajas-${c.name.replace(/\s+/g, '-').toLowerCase()}.png`;
+        if (!blob) {
+          btn.innerHTML = '<span>📸</span> Condividi Tessera (Foto + Testo)';
+          alert('Errore nella generazione dell\'immagine.');
+          return;
+        }
+
+        const fileName = `tessera-gajas-${(c.name || 'cliente').replace(/\s+/g, '-').toLowerCase()}.png`;
         const file = new File([blob], fileName, { type: 'image/png' });
 
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -498,10 +563,9 @@
               text: message
             });
           } catch (err) {
-            // Utente ha annullato la condivisione
+            // Condivisione annullata dall'utente
           }
         } else {
-          // Fallback: scarica l'immagine se il browser non supporta la condivisione diretta
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
@@ -513,7 +577,6 @@
       }, 'image/png');
     }
 
-    // Backup & Ripristino
     function exportBackup() {
       const data = JSON.stringify(clients, null, 2);
       const blob = new Blob([data], { type: 'application/json' });
@@ -535,6 +598,8 @@
             clients = imported;
             save();
             alert('Backup ripristinato con successo!');
+          } else {
+            alert('File di backup non valido.');
           }
         } catch {
           alert('File di backup non valido.');
@@ -543,7 +608,10 @@
       reader.readAsText(file);
     }
 
-    render();
+    document.addEventListener('DOMContentLoaded', () => {
+      loadData();
+      render();
+    });
   </script>
 </body>
 </html>
